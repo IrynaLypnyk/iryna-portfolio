@@ -5,6 +5,7 @@ import { ReactNode, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Lightbox, { type Slide } from 'yet-another-react-lightbox';
 import Video from 'yet-another-react-lightbox/plugins/video';
+import Zoom from 'yet-another-react-lightbox/plugins/zoom';
 import Thumbnails from 'yet-another-react-lightbox/plugins/thumbnails';
 import 'yet-another-react-lightbox/plugins/thumbnails.css';
 import 'yet-another-react-lightbox/styles.css';
@@ -88,7 +89,8 @@ export const ImageLightbox = ({
     [photos]
   );
 
-  const plugins = showThumbnails ? [Video, Thumbnails] : [Video];
+  // Zoom adds pinch-to-zoom, double-tap and wheel zoom for images (up to the original resolution).
+  const plugins = showThumbnails ? [Video, Zoom, Thumbnails] : [Video, Zoom];
   const currentCaption = photos[currentIndex]?.caption;
   const hasCaption =
     showCaptions && activeIndex !== null && !!(currentCaption?.title || currentCaption?.subtitle);
